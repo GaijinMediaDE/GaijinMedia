@@ -39,14 +39,31 @@ def verlaengern(name, token):
     return token
 
 
+FB = "https://graph.facebook.com/v26.0"
+
+
+def medien_laden(name, token):
+    """Neuer Weg (Unified Login, graph.facebook.com); sonst alter Weg (Instagram Login)."""
+    try:
+        konten = json_laden(f"{FB}/me/assigned_instagram_accounts?" + urllib.parse.urlencode({"access_token": token})).get("data", [])
+        if konten:
+            k = konten[0]
+            ig_id = k.get("id") or (k.get("instagram_account") or {}).get("id")
+            return json_laden(f"{FB}/{ig_id}/media?" + urllib.parse.urlencode(
+                {"fields": FELDER, "limit": 50, "access_token": token})).get("data", [])
+    except Exception as fehler:
+        print(name, "Unified Login nicht nutzbar, versuche Instagram Login:", type(fehler).__name__)
+    token = verlaengern(name, token)
+    return json_laden(f"{API}/me/media?" + urllib.parse.urlencode(
+        {"fields": FELDER, "limit": 50, "access_token": token})).get("data", [])
+
+
 for seite, name in KONTEN.items():
     token = os.environ.get(name)
     if not token:
         continue
     try:
-        token = verlaengern(name, token)
-        daten = json_laden(f"{API}/me/media?" + urllib.parse.urlencode(
-            {"fields": FELDER, "limit": 50, "access_token": token})).get("data", [])
+        daten = medien_laden(name, token)
     except Exception as fehler:
         print(seite, "Instagram nicht abrufbar:", type(fehler).__name__)
         continue
