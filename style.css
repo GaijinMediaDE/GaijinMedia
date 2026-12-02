@@ -1,0 +1,194 @@
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:var(--akzent);text-decoration:none}a:hover{text-decoration:underline}
+img{max-width:100%}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px}
+header{background:var(--kopf);border-bottom:1px solid var(--rand)}
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.marke{display:inline-flex;align-items:center;gap:12px;font:800 18px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;color:var(--kopftext)}
+.marke:hover{text-decoration:none}
+.marke b{color:var(--akzent);font-weight:800}
+.marke img{display:block;border-radius:6px}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:15px}
+nav a{color:var(--kopfleise)}nav a.aktiv,nav a:hover{color:var(--kopftext);text-decoration:none}
+nav a.aktiv{box-shadow:inset 0 -2px 0 var(--akzent)}
+.sprache{background:transparent;border:1px solid var(--rand);color:var(--kopfleise);border-radius:6px;padding:4px 12px;font:600 13px/1.4 inherit;cursor:pointer}
+.sprache:hover{color:var(--kopftext);border-color:var(--kopftext)}
+main{padding:44px 0 64px}
+h1{font-size:36px;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:22px;margin:40px 0 10px}
+.lead{font-size:19px;color:var(--leise);max-width:640px;margin:0 0 24px}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700;color:var(--akzent);margin:0 0 8px}
+.hero{padding:10px 0 10px}
+.gm-hero,.brand-hero{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.gm-logo{width:250px;height:auto}
+.brand-logo{width:260px;height:auto;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.brand-logo.rund{border-radius:50%;box-shadow:none}
+.hero h1{font-size:44px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.knopf{display:inline-block;background:var(--akzent);color:var(--knopftext);font-weight:700;padding:12px 20px;border-radius:10px;border:1px solid var(--akzent)}
+.knopf:hover{text-decoration:none;filter:brightness(1.08)}
+.knopf.aus{background:transparent;color:var(--text);border-color:var(--rand)}
+.knopf.aus:hover{border-color:var(--text)}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:26px 0}
+.karte,.marke-karte{display:block;background:var(--card);border:1px solid var(--rand);border-radius:14px;padding:20px;color:var(--text)}
+.karte h3,.marke-karte h3{margin:0 0 6px;font-size:18px}
+.karte p,.marke-karte p{margin:0;color:var(--leise);font-size:16px}
+.karte p+p{margin-top:10px}
+a.karte:hover,.marke-karte:hover{text-decoration:none;border-color:var(--akzent);transform:translateY(-2px)}
+a.karte,.marke-karte{transition:transform .15s,border-color .15s}
+.mehr{display:inline-block;margin-top:12px;font-weight:700;font-size:15px;color:var(--akzent)}
+.marke-karte img,.sm-badge,.sd-badge{display:block;width:72px;height:72px;margin-bottom:14px;border-radius:12px;object-fit:cover}
+.mk-alpha img{border-radius:50%}
+.sm-badge{background:#f2c200;color:#111;font:italic 900 26px/72px "Helvetica Neue",Arial,sans-serif;text-align:center;letter-spacing:-.02em}
+.sd-badge{background:#0a1220;position:relative}
+.sd-badge::after{content:"";position:absolute;left:26px;top:26px;width:20px;height:20px;border-radius:4px;background:#f26b1c}
+.hinweis{margin-top:10px}
+.marken{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stand,.klein{color:var(--leise);font-size:14px;margin-top:30px}
+ul{padding-left:22px}
+footer{border-top:1px solid var(--rand);background:var(--kopf);padding:26px 0;color:var(--kopfleise);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--kopfleise)}footer a:hover{color:var(--kopftext)}
+body [lang=en]{display:none}
+html[data-lang=en] body [lang=de]{display:none}
+html[data-lang=en] body [lang=en]{display:block}
+html[data-lang=en] body span[lang=en]{display:inline}
+
+/* GaijinMedia: dunkel, Tusche & Torii-Rot */
+.t-gm{--bg:#111114;--card:#1a1a1f;--rand:#2c2c33;--text:#f3f3f5;--leise:#a6a6b0;--akzent:#e1242a;--knopftext:#fff;--kopf:#0b0b0d;--kopftext:#fff;--kopfleise:#a6a6b0}
+.t-gm h1,.t-gm h2{font-family:"Hiragino Mincho ProN","Yu Mincho",Georgia,"Times New Roman",serif;font-weight:600}
+.t-gm .gm-hero{padding-bottom:20px;border-bottom:1px solid var(--rand)}
+
+/* Alpha Planespotting: Navy, Abendrot-Orange, Himmelblau */
+.t-alpha{--bg:#f6f1ea;--card:#fffdf9;--rand:#e4d9ca;--text:#02223f;--leise:#4c5d70;--akzent:#e8742f;--knopftext:#fff;--kopf:#02223f;--kopftext:#fff;--kopfleise:#b9c7d6}
+.t-alpha header{border-bottom:4px solid #f7934a}
+.t-alpha .brand-hero{background:linear-gradient(120deg,#02223f 0%,#0f3d63 45%,#3fa9c6 75%,#f7a35a 100%);color:#fff;border-radius:22px;padding:34px}
+.t-alpha .brand-hero .lead{color:#e3edf6}
+.t-alpha .brand-hero .kicker{color:#ffc58f}
+.t-alpha .brand-hero .knopf.aus{color:#fff;border-color:rgba(255,255,255,.5)}
+.t-alpha h1{font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.t-alpha .karte{border-top:4px solid #3fa9c6}
+
+/* GaijinPrime: Gaming, Schwarz-Rot mit Cyan */
+.t-prime{--bg:#0c0c0f;--card:#16161b;--rand:#2a2a31;--text:#f4f4f6;--leise:#a3a3ad;--akzent:#ff2a2a;--knopftext:#fff;--kopf:#08080a;--kopftext:#fff;--kopfleise:#a3a3ad}
+.t-prime h1{font-weight:900;font-style:italic;text-transform:uppercase;font-size:52px;letter-spacing:-.01em;text-shadow:3px 3px 0 #b00010}
+.t-prime .kicker{color:#3fe0e8}
+.t-prime .brand-hero{background:radial-gradient(circle at 15% 50%,rgba(255,42,42,.22),transparent 55%);border-radius:22px;padding:24px}
+.t-prime .genre{border-left:4px solid var(--akzent);border-radius:6px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.t-prime .genre h3{text-transform:uppercase;font-style:italic;letter-spacing:.04em}
+
+/* Suzuki Maniac: Champion Yellow & Schwarz */
+.t-suzuki{--bg:#101010;--card:#1a1a1a;--rand:#2e2e2e;--text:#f5f5f5;--leise:#b0b0b0;--akzent:#f2c200;--knopftext:#111;--kopf:#0a0a0a;--kopftext:#fff;--kopfleise:#b0b0b0}
+.sm-mini{display:inline-block;background:#f2c200;color:#111;font:italic 900 15px/32px "Helvetica Neue",Arial,sans-serif;width:36px;height:32px;text-align:center;border-radius:5px;letter-spacing:-.02em}
+.t-suzuki .sm-wort{font:italic 900 64px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;margin:0}
+.t-suzuki .sm-wort span{color:#f2c200}
+.sm-streifen{height:14px;margin:18px 0 24px;background:linear-gradient(90deg,#f2c200 0 62%,transparent 62% 64%,#f2c200 64% 72%,transparent 72% 74%,#f2c200 74% 78%,transparent 78%);transform:skewX(-20deg);max-width:620px}
+.t-suzuki .karte{border-left:4px solid #f2c200}
+
+@media (max-width:720px){
+.gm-hero,.brand-hero{grid-template-columns:1fr;gap:20px}
+.gm-logo{width:180px}.brand-logo{width:200px}
+.hero h1{font-size:34px}h1{font-size:28px}
+.t-prime h1{font-size:38px}.t-suzuki .sm-wort{font-size:44px}
+.t-alpha .brand-hero{padding:24px}
+}
+
+/* Spotdeck-Bühne auf der Startseite */
+.sd-feature{margin:48px 0 0;padding:36px;border-radius:22px;background:radial-gradient(circle at 85% 0%,rgba(242,107,28,.28),transparent 45%),#0a1220;border:1px solid #22324f;color:#eaf0fb}
+.sd-kick{margin:0 0 6px;text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700;color:#ff8a3d}
+.sd-marke{margin:0 0 14px;font:700 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.28em}
+.sd-marke::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:#f26b1c;margin-right:10px}
+.t-gm .sd-feature h2{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:32px;margin:0 0 10px;line-height:1.15}
+.sd-lead{color:#9db0cf;font-size:18px;max-width:620px;margin:0 0 24px}
+.sd-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 26px}
+.sd-raster div{background:#131f36;border:1px solid #22324f;border-radius:14px;padding:16px}
+.sd-raster h3{margin:0 0 4px;font-size:16px}.sd-raster p{margin:0;color:#9db0cf;font-size:15px}
+.sd-knopf{display:inline-block;background:#f26b1c;color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;border:1px solid #f26b1c}
+.sd-knopf.aus{background:transparent;border-color:#22324f;color:#eaf0fb}
+.sd-knopf:hover{text-decoration:none;filter:brightness(1.1)}
+
+/* Formular */
+.formular{margin-top:44px;max-width:720px}
+.mailform label{display:block;font-weight:600;font-size:15px;margin:0 0 14px}
+.mailform .zeile{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mailform input,.mailform select,.mailform textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;font:16px/1.4 inherit;color:var(--text);background:var(--card);border:1px solid var(--rand);border-radius:10px}
+.mailform input:focus,.mailform select:focus,.mailform textarea:focus{outline:2px solid var(--akzent);outline-offset:1px}
+.mailform button{cursor:pointer;font-family:inherit;font-size:17px;font-weight:700;line-height:1.4}
+.mailform .klein{margin-top:12px}
+@media (max-width:600px){.mailform .zeile{grid-template-columns:1fr;gap:0}}
+
+/* YouTube-Box */
+.video{margin-top:40px}
+.yt-box{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2)}
+.yt-hinweis{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:28px;max-width:620px}
+.yt-hinweis p{margin:0 0 14px;color:#dbe6f0;font-size:15px}
+.yt-titel{font-size:22px!important;font-weight:800;color:#fff!important}
+.yt-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-box .knopf{cursor:pointer;font-family:inherit;font-size:17px;font-weight:700;line-height:1.4}
+.yt-box .knopf.aus{color:#fff;border-color:rgba(255,255,255,.5)}
+@media (max-width:600px){.yt-box{aspect-ratio:auto;min-height:280px}}
+
+/* Alpha: ganze Seite im Abendrot-Verlauf */
+.t-alpha{--text:#ffffff;--leise:#dbe6f0;--card:rgba(2,34,63,.45);--rand:rgba(255,255,255,.22);--akzent:#f7934a}
+.t-alpha{background:linear-gradient(160deg,#02223f 0%,#0f3d63 35%,#2f8fb0 62%,#f7a35a 100%);min-height:100vh}
+.t-alpha header{background:rgba(2,34,63,.75);border-bottom:0}
+.t-alpha footer{background:rgba(2,34,63,.6);border-top:0}
+.t-alpha .brand-hero{background:none;padding:0}
+.t-alpha .karte{border-top:0;backdrop-filter:blur(6px)}
+.t-alpha a.karte .mehr,.t-alpha a{color:#ffc58f}
+.t-alpha .knopf{color:#fff}
+.t-alpha .knopf.aus{color:#fff}
+.t-alpha .mailform input,.t-alpha .mailform select,.t-alpha .mailform textarea{background:rgba(255,255,255,.92);color:#02223f}
+.t-alpha .mailform .klein{color:#e7eef5}
+.t-prime .mailform input,.t-prime .mailform select,.t-prime .mailform textarea{background:#16161b}
+
+/* Runde Logos */
+.mk-prime img,.t-prime .marke img{border-radius:50%}
+.sm-badge{border-radius:50%!important}
+.sm-mini{border-radius:50%!important;width:34px;height:34px;line-height:34px;font-size:13px}
+
+/* YouTube-Bereich (Daten liegen lokal) */
+.yt{margin-top:44px}
+.yt-live{margin-bottom:10px}
+.yt-live-karte{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center;background:rgba(2,34,63,.55);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:18px;color:#fff;backdrop-filter:blur(6px)}
+.yt-live-karte:hover{text-decoration:none;border-color:#ff3b3b}
+.yt-live-text{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.yt-live-titel{font-size:24px;font-weight:800;line-height:1.2}
+.yt-live-text .kicker{color:#ff6b6b!important;margin:0}
+.yt-bild{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0a1a2c}
+.yt-bild img{display:block;width:100%;height:100%;object-fit:cover}
+.yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:18px;line-height:48px;text-align:center;opacity:0;transition:opacity .15s}
+.yt-play.gross{width:72px;height:72px;line-height:72px;font-size:26px;opacity:1;background:rgba(255,0,0,.85)}
+.yt-kachel:hover .yt-play{opacity:1}
+.live-badge{position:absolute;left:12px;top:12px;background:#ff0000;color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;padding:4px 10px;border-radius:6px;animation:puls 1.6s infinite}
+@keyframes puls{50%{opacity:.6}}
+.yt-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.yt-kachel{display:block;color:var(--text)}
+.yt-kachel:hover{text-decoration:none}
+.yt-kachel:hover .yt-name{text-decoration:underline}
+.yt-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;font-weight:700;font-size:16px;line-height:1.35}
+.yt-info{display:block;color:var(--leise);font-size:14px;margin-top:2px}
+.yt-mehr{margin-top:22px}
+.t-alpha .yt-mehr .knopf.aus{color:#fff;border-color:rgba(255,255,255,.5)}
+.t-alpha .formular h2,.t-alpha .yt h2{color:#fff}
+@media (max-width:720px){.yt-live-karte{grid-template-columns:1fr}}
+.t-alpha .yt-kachel,.t-alpha .yt-live-karte{color:#fff}
+.t-alpha .yt-info{color:#d5e2ee}
+
+/* Instagram-Bereich */
+.ig{margin-top:44px}
+.ig-raster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ig-raster.ig-gross{gap:14px}
+.ig-kachel{position:relative;display:block;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:rgba(0,0,0,.25)}
+.ig-kachel img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.ig-kachel:hover img{transform:scale(1.04)}
+.ig-art{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
+.ig-zahlen{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:14px;font-weight:700;opacity:0;transition:opacity .2s}
+.ig-kachel:hover .ig-zahlen,.ig-gross .ig-zahlen{opacity:1}
+.ig-kachel:hover{text-decoration:none}
+.ig-mehr{margin-top:20px}
+.t-alpha .ig-mehr .knopf.aus{color:#fff;border-color:rgba(255,255,255,.5)}
+.t-alpha .ig h2{color:#fff}
+@media (max-width:600px){.ig-raster{gap:6px}.ig-raster.ig-gross{grid-template-columns:1fr 1fr}}
