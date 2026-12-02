@@ -4,11 +4,11 @@ Pro Konto wird ein Zugangsschlüssel als GitHub-Secret gebraucht (siehe KONTEN).
 Fehlt ein Schlüssel, wird das Konto einfach übersprungen."""
 import datetime, json, os, subprocess, urllib.parse, urllib.request
 
-KONTEN = {  # Seite: Name des GitHub-Secrets
-    "alpha": "IG_TOKEN_ALPHA",
-    "prime": "IG_TOKEN_PRIME",
-    "suzuki": "IG_TOKEN_SUZUKI",
-    "gm": "IG_TOKEN_GM",
+KONTEN = {  # Seite: (Name des GitHub-Secrets, Instagram-Kontoname)
+    "alpha": ("IG_TOKEN_ALPHA", "alpha.planespotting"),
+    "prime": ("IG_TOKEN_PRIME", "gaijinprime"),
+    "suzuki": ("IG_TOKEN_SUZUKI", "suzuki.maniac"),
+    "gm": ("IG_TOKEN_GM", "gaijinmedia.de"),
 }
 API = "https://graph.instagram.com"
 FELDER = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count"
@@ -42,15 +42,29 @@ def verlaengern(name, token):
 FB = "https://graph.facebook.com/v26.0"
 
 
-def medien_laden(name, token):
-    """Neuer Weg (Unified Login, graph.facebook.com); sonst alter Weg (Instagram Login)."""
+def medien_laden(name, token, konto):
+    """Neuer Weg (Unified Login, graph.facebook.com); sonst alter Weg (Instagram Login).
+    Ein Schlüssel kann mehrere Konten sehen – deshalb wird das Konto über den Namen gesucht."""
     try:
-        konten = json_laden(f"{FB}/me/assigned_instagram_accounts?" + urllib.parse.urlencode({"access_token": token})).get("data", [])
+        konten = json_laden(f"{FB}/me/assigned_instagram_accounts?" + urllib.parse.urlencode(
+            {"fields": "id,username", "access_token": token})).get("data", [])
         if konten:
-            k = konten[0]
-            ig_id = k.get("id") or (k.get("instagram_account") or {}).get("id")
+            ig_id = None
+            for k in konten:
+                kid = k.get("id") or (k.get("instagram_account") or {}).get("id")
+                kname = k.get("username")
+                if not kname and kid:
+                    kname = json_laden(f"{FB}/{kid}?" + urllib.parse.urlencode(
+                        {"fields": "username", "access_token": token})).get("username")
+                if (kname or "").lower() == konto.lower():
+                    ig_id = kid
+                    break
+            if not ig_id:
+                raise LookupError(f"Konto {konto} nicht unter den freigegebenen Konten")
             return json_laden(f"{FB}/{ig_id}/media?" + urllib.parse.urlencode(
                 {"fields": FELDER, "limit": 50, "access_token": token})).get("data", [])
+    except LookupError as fehler:
+        raise
     except Exception as fehler:
         print(name, "Unified Login nicht nutzbar, versuche Instagram Login:", type(fehler).__name__)
     token = verlaengern(name, token)
@@ -58,14 +72,14 @@ def medien_laden(name, token):
         {"fields": FELDER, "limit": 50, "access_token": token})).get("data", [])
 
 
-for seite, name in KONTEN.items():
+for seite, (name, konto) in KONTEN.items():
     token = os.environ.get(name)
     if not token:
         continue
     try:
-        daten = medien_laden(name, token)
+        daten = medien_laden(name, token, konto)
     except Exception as fehler:
-        print(seite, "Instagram nicht abrufbar:", type(fehler).__name__)
+        print(seite, "Instagram nicht abrufbar:", type(fehler).__name__, fehler if isinstance(fehler, LookupError) else "")
         continue
 
     ordner = os.path.join("data", "ig", seite)
