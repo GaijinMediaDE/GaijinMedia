@@ -32,9 +32,9 @@ jobs:
         continue-on-error: true
         env:
           IG_TOKEN_ALPHA: ${{ secrets.IG_TOKEN_ALPHA }}
-          IG_TOKEN_PRIME: ${{ secrets.IG_TOKEN_PRIME }}
-          IG_TOKEN_SUZUKI: ${{ secrets.IG_TOKEN_SUZUKI }}
-          IG_TOKEN_GM: ${{ secrets.IG_TOKEN_GM }}
+          IG_TOKEN_PRIME: ${{ secrets.IG_TOKEN_GAIJINPRIME }}
+          IG_TOKEN_SUZUKI: ${{ secrets.IG_TOKEN_SM }}
+          IG_TOKEN_GM: ${{ secrets.IG_TOKEN_GAIJINMEDIA }}
           GH_TOKEN: ${{ secrets.GH_SECRET_PAT }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
