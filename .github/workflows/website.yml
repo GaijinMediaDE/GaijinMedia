@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -12,16 +12,18 @@ permissions:
   pages: write
   id-token: write
 
+# Läufe warten aufeinander, statt sich gegenseitig abzubrechen
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   veroeffentlichen:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: YouTube-Videos und Live-Status holen
@@ -35,10 +37,17 @@ jobs:
           IG_TOKEN_PRIME: ${{ secrets.IG_TOKEN_GAIJINPRIME }}
           IG_TOKEN_SUZUKI: ${{ secrets.IG_TOKEN_SM }}
           IG_TOKEN_GM: ${{ secrets.IG_TOKEN_GAIJINMEDIA }}
-          GH_TOKEN: ${{ secrets.GH_SECRET_PAT }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # Veröffentlichen – bei einer kurzen Störung bei GitHub nach 60 Sekunden ein zweiter Versuch
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Kurz warten vor zweitem Versuch
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
