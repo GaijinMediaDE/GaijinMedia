@@ -37,7 +37,6 @@ jobs:
           IG_TOKEN_PRIME: ${{ secrets.IG_TOKEN_GAIJINPRIME }}
           IG_TOKEN_SUZUKI: ${{ secrets.IG_TOKEN_SM }}
           IG_TOKEN_GM: ${{ secrets.IG_TOKEN_GAIJINMEDIA }}
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
