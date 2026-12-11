@@ -37,6 +37,9 @@ jobs:
           IG_TOKEN_PRIME: ${{ secrets.IG_TOKEN_GAIJINPRIME }}
           IG_TOKEN_SUZUKI: ${{ secrets.IG_TOKEN_SM }}
           IG_TOKEN_GM: ${{ secrets.IG_TOKEN_GAIJINMEDIA }}
+      - name: Website-Beiträge bauen (Neu, Archiv, Detailseiten)
+        run: python3 tools/beitraege_build.py
+        continue-on-error: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
